@@ -1,0 +1,14 @@
+{
+  "name": "tutti-ebike-watch",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check.js",
+    "dev": "node server.js",
+    "vercel-build": "node scripts/check.js --dry-build"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tutti e-bike watch</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --line: #d9dee7;
+      --text: #17202a;
+      --muted: #667085;
+      --ok: #0f8a5f;
+      --skip: #8a5a0f;
+      --accent: #2557d6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0;
+      font-weight: 700;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 18px;
+      padding: 18px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    aside, section {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    aside {
+      padding: 16px;
+      height: fit-content;
+    }
+    section {
+      overflow: hidden;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 14px 0 6px;
+    }
+    input, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 9px 10px;
+      font: inherit;
+      background: #fff;
+    }
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    .check-row input {
+      width: auto;
+    }
+    button {
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: #fff;
+      color: var(--accent);
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1px solid var(--line);
+    }
+    .metric {
+      padding: 14px 16px;
+      border-right: 1px solid var(--line);
+    }
+    .metric:last-child { border-right: 0; }
+    .metric strong {
+      display: block;
+      font-size: 22px;
+    }
+    .metric span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .status {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .list {
+      display: grid;
+    }
+    .item {
+      display: grid;
+      grid-template-columns: 78px 92px 1fr;
+      gap: 12px;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .ok { background: #e8f7ef; color: var(--ok); }
+    .skip { background: #fff5dc; color: var(--skip); }
+    .title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    .message {
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 13px;
+    }
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; }
+      header { position: static; align-items: flex-start; flex-direction: column; }
+      .summary { grid-template-columns: 1fr 1fr; }
+      .item { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>tutti e-bike watch</h1>
+    <div class="status" id="status">Bereit</div>
+  </header>
+
+  <main>
+    <aside>
+      <label for="searchUrl">tutti Such-URL</label>
+      <textarea id="searchUrl"></textarea>
+
+      <div class="row">
+        <div>
+          <label for="maxPriceChf">Max. Preis CHF</label>
+          <input id="maxPriceChf" type="number" min="1" step="1">
+        </div>
+        <div>
+          <label for="askProblemsAboveChf">Fragen ab CHF</label>
+          <input id="askProblemsAboveChf" type="number" min="1" step="1">
+        </div>
+      </div>
+
+      <label for="requiredUrlIncludes">Erlaubte Kategorie im Link</label>
+      <input id="requiredUrlIncludes">
+
+      <label for="messageBase">Basis-Nachricht</label>
+      <textarea id="messageBase"></textarea>
+
+      <label for="problemQuestion">Zusatzfrage</label>
+      <input id="problemQuestion">
+
+      <label for="adminSecret">Admin Secret</label>
+      <input id="adminSecret" type="password" autocomplete="off">
+
+      <div class="check-row">
+        <input id="showAll" type="checkbox">
+        <span>Alle Suchresultate anzeigen</span>
+      </div>
+
+      <div class="actions">
+        <button id="checkBtn">Pruefen</button>
+        <button class="secondary" id="notifyBtn">Discord senden</button>
+      </div>
+    </aside>
+
+    <section>
+      <div class="summary">
+        <div class="metric"><strong id="matchCount">0</strong><span>passend</span></div>
+        <div class="metric"><strong id="freshCount">0</strong><span>neu</span></div>
+        <div class="metric"><strong id="allCount">0</strong><span>geladen</span></div>
+        <div class="metric"><strong id="discordState">Webhook fehlt</strong><span>Discord</span></div>
+      </div>
+      <div class="list" id="list"></div>
+    </section>
+  </main>
+
+  <script>
+    const defaults = {
+      searchUrl: "https://www.tutti.ch/de/q/suche/Ak6ZlLWJpa2XAlMDAwMA?query=e-bike",
+      maxPriceChf: "50",
+      askProblemsAboveChf: "30",
+      requiredUrlIncludes: "/sport-outdoor/velos/",
+      messageBase: "Guten Tag, ich bin an dem Velo interessiert und waere bereit es abzuholen.",
+      problemQuestion: "Gibt es irgendwelche Probleme damit?",
+      showAll: false,
+      adminSecret: ""
+    };
+
+    const ids = Object.keys(defaults);
+    const statusEl = document.getElementById("status");
+    const listEl = document.getElementById("list");
+
+    loadSettings();
+    document.getElementById("checkBtn").addEventListener("click", () => run(false));
+    document.getElementById("notifyBtn").addEventListener("click", () => run(true));
+
+    function loadSettings() {
+      for (const id of ids) {
+        const element = document.getElementById(id);
+        const saved = localStorage.getItem(`tutti.${id}`);
+        const value = saved == null ? defaults[id] : saved;
+        if (element.type === "checkbox") element.checked = value === true || value === "true";
+        else element.value = value;
+      }
+    }
+
+    function saveSettings() {
+      for (const id of ids) {
+        const element = document.getElementById(id);
+        localStorage.setItem(`tutti.${id}`, element.type === "checkbox" ? element.checked : element.value);
+      }
+    }
+
+    async function run(notify) {
+      saveSettings();
+      statusEl.textContent = notify ? "Sende Discord..." : "Pruefe...";
+      listEl.innerHTML = "";
+
+      const params = new URLSearchParams({
+        all: document.getElementById("showAll").checked ? "1" : "0",
+        searchUrl: document.getElementById("searchUrl").value,
+        maxPriceChf: document.getElementById("maxPriceChf").value,
+        askProblemsAboveChf: document.getElementById("askProblemsAboveChf").value,
+        requiredUrlIncludes: document.getElementById("requiredUrlIncludes").value,
+        messageBase: document.getElementById("messageBase").value,
+        problemQuestion: document.getElementById("problemQuestion").value
+      });
+
+      const endpoint = notify ? "/api/notify" : "/api/check";
+      const headers = {};
+      const secret = document.getElementById("adminSecret").value.trim();
+      if (secret) headers["x-cron-secret"] = secret;
+
+      try {
+        const response = await fetch(`${endpoint}?${params}`, { headers });
+        const data = await response.json();
+      if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
+      render(data);
+        statusEl.textContent = data.notificationWarning || (notify ? "Discord-Lauf fertig" : "Pruefung fertig");
+      } catch (error) {
+        statusEl.textContent = error.message;
+      }
+    }
+
+    function render(data) {
+      const allListings = data.allListings || data.listings || [];
+      document.getElementById("matchCount").textContent = data.listings.length;
+      document.getElementById("freshCount").textContent = data.freshCount;
+      document.getElementById("allCount").textContent = allListings.length;
+      document.getElementById("discordState").textContent = data.notified
+        ? "gesendet"
+        : data.discordEnabled
+          ? "bereit"
+          : "Webhook fehlt";
+
+      const matchingIds = new Set(data.listings.map((item) => item.id));
+      const rows = allListings.map((listing) => ({
+        ...listing,
+        ok: matchingIds.has(listing.id),
+        draftMessage: listing.draftMessage || ""
+      }));
+
+      listEl.innerHTML = rows.map((listing) => `
+        <article class="item">
+          <span class="badge ${listing.ok ? "ok" : "skip"}">${listing.ok ? "OK" : "SKIP"}</span>
+          <strong>${escapeHtml(listing.priceLabel)}</strong>
+          <div>
+            <div class="title">${escapeHtml(listing.title)}</div>
+            <a href="${listing.url}" target="_blank" rel="noreferrer">${listing.url}</a>
+            ${listing.draftMessage ? `<div class="message">${escapeHtml(listing.draftMessage)}</div>` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+  </script>
+</body>
+</html>

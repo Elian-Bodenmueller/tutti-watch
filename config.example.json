@@ -1,0 +1,16 @@
+{
+  "searchUrl": "https://www.tutti.ch/de/q/suche/Ak54LWJpa2U?sorting=newest&page=1",
+  "keyword": "e-bike",
+  "trustSearchResults": true,
+  "keywordAliases": ["e-bike", "e bike", "e-bike", "elektrovelo", "elektrofahrrad", "e-city bike"],
+  "requiredUrlIncludes": ["/sport-outdoor/velos/"],
+  "excludedWords": [],
+  "maxPriceChf": 50,
+  "askProblemsAboveChf": 30,
+  "intervalSeconds": 60,
+  "showAllSearchResults": false,
+  "freePriceWords": ["gratis", "kostenlos", "zu verschenken"],
+  "seenFile": ".seen-listings.json",
+  "messageBase": "Guten Tag, ich bin an dem Velo interessiert und waere bereit es abzuholen.",
+  "problemQuestion": "Gibt es irgendwelche Probleme damit?"
+}

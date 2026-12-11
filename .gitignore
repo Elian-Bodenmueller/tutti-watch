@@ -1,0 +1,8 @@
+config.json
+.seen-listings.json
+node_modules/
+.vercel/
+.git-push/
+.env
+.env.*
+!.env.example
